@@ -87,7 +87,7 @@ If you can't verify a claim, mark it `[UNVERIFIED]` rather than guessing.
 <!-- vale Grafana.Spelling = YES -->
 <!-- vale Grafana.SelfManaged = YES -->
 <!-- vale Grafana.WordList = YES -->
-- Use `<VARIABLE_NAME>` in code blocks and _VARIABLE_NAME_ in prose.
+- Use `<VARIABLE_NAME>` in code blocks and _`<VARIABLE_NAME>`_ in prose. For details, refer to [Placeholder variables](https://grafana.com/docs/writers-toolkit/write/style-guide/write-for-developers/#placeholder-variables).
 - Write for an international audience: avoid idioms and directional language such as "on the left."
 
 ## Related resources

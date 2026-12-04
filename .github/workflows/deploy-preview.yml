@@ -518,7 +518,7 @@ jobs:
           service: deploy-preview-${{ env.REPO }}-${{ env.EVENT_NUMBER }}
           project_id: grafanalabs-dev
           region: ${{ env.CLOUD_RUN_REGION }}
-          flags: --port=80 --ingress=all --allow-unauthenticated --update-labels=docs-preview=true
+          flags: --port=80 --ingress=all --allow-unauthenticated --update-labels=docs-preview=true,owner=docs_tooling
 
       - name: Send commit status
         uses: ouzi-dev/commit-status-updater@26588d166ff273fc4c0664517359948f7cdc9bf1 # v2.0.2

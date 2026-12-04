@@ -518,7 +518,7 @@ jobs:
           service: deploy-preview-${{ env.REPO }}-${{ env.EVENT_NUMBER }}
           project_id: grafanalabs-dev
           region: ${{ env.CLOUD_RUN_REGION }}
-          flags: --port=80 --ingress=all --allow-unauthenticated
+          flags: --port=80 --ingress=all --allow-unauthenticated --update-labels=docs-preview=true,owner=docs_tooling
 
       - name: Send commit status
         uses: ouzi-dev/commit-status-updater@26588d166ff273fc4c0664517359948f7cdc9bf1 # v2.0.2
@@ -567,6 +567,8 @@ jobs:
           body: |
             :computer: Deploy preview available (${{ inputs.title }}): ${{ steps.deploy.outputs.url }}${{ env.RELATIVE_PREFIX }}
 
+            We delete deploy previews more than 30 days after the latest deploy. To create a new preview on an open PR, push a new commit.
+
             Questions? Ask in [#docs-platform](https://grafanalabs.enterprise.slack.com/archives/C07R2REUULS). ([`${{ steps.deploy-preview-comment.outputs.short_sha }}`](https://github.com/grafana/${{ inputs.repo }}/commit/${{ inputs.sha }}))
             Generated at: `${{ steps.deploy-preview-comment.outputs.timestamp }}`.
 
@@ -578,6 +580,8 @@ jobs:
           body: |
             :computer: Deploy preview available (${{ inputs.title }}):
             ${{ steps.urls.outputs.urls }}
+
+            We delete deploy previews more than 30 days after the latest deploy. To create a new preview on an open PR, push a new commit.
 
             Questions? Ask in [#docs-platform](https://grafanalabs.enterprise.slack.com/archives/C07R2REUULS). ([`${{ steps.deploy-preview-comment.outputs.short_sha }}`](https://github.com/grafana/${{ inputs.repo }}/commit/${{ inputs.sha }}))
             Generated at: `${{ steps.deploy-preview-comment.outputs.timestamp }}`.
@@ -592,6 +596,8 @@ jobs:
           body: |
             :computer: Deploy preview available (${{ inputs.title }}): ${{ steps.deploy.outputs.url }}${{ env.RELATIVE_PREFIX }}
 
+            We delete deploy previews more than 30 days after the latest deploy. To create a new preview on an open PR, push a new commit.
+
             Questions? Ask in [#docs-platform](https://grafanalabs.enterprise.slack.com/archives/C07R2REUULS). ([`${{ steps.deploy-preview-comment.outputs.short_sha }}`](https://github.com/grafana/${{ inputs.repo }}/commit/${{ inputs.sha }}))
             Generated at: `${{ steps.deploy-preview-comment.outputs.timestamp }}`.
 
@@ -605,6 +611,8 @@ jobs:
           body: |
             :computer: Deploy preview available (${{ inputs.title }}):
             ${{ steps.urls.outputs.urls }}
+
+            We delete deploy previews more than 30 days after the latest deploy. To create a new preview on an open PR, push a new commit.
 
             Questions? Ask in [#docs-platform](https://grafanalabs.enterprise.slack.com/archives/C07R2REUULS). ([`${{ steps.deploy-preview-comment.outputs.short_sha }}`](https://github.com/grafana/${{ inputs.repo }}/commit/${{ inputs.sha }}))
             Generated at: `${{ steps.deploy-preview-comment.outputs.timestamp }}`.

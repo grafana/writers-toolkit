@@ -785,6 +785,7 @@ jobs:
             -commit "${PR_SHA}" \
             -title "${PR_TITLE}" \
             -base-url "${PREVIEW_BASE_URL}"
+          sudo chown "$(id -u):$(id -g)" broken-links-comment.md
 
       - name: Print broken links comment
         run: cat broken-links-comment.md

@@ -179,7 +179,7 @@ jobs:
 
       - name: Log in to dev GAR for a companion checker image
         if: contains(env.DOCS_CHECKER_IMAGE, 'grafanalabs-dev')
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: us-docker.pkg.dev
           username: oauth2accesstoken
@@ -409,7 +409,7 @@ jobs:
           create_credentials_file: false
 
       - name: Log in to GAR for deploy previews
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: us-docker.pkg.dev
           username: oauth2accesstoken
@@ -688,7 +688,7 @@ jobs:
           create_credentials_file: false
 
       - name: Log in to GAR for the preview image
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: us-docker.pkg.dev
           username: oauth2accesstoken

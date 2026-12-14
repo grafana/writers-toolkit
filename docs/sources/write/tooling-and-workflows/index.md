@@ -22,7 +22,7 @@ weight: 200
 Grafana manages documentation as code and stores it in version control using Git.
 To learn more about how to use Git, refer to [Use Git](#use-git).
 
-## Format documentation with oxfmt
+## Format documentation with Oxfmt
 
 Use [`oxfmt`](https://oxc.rs/docs/guide/usage/formatter.html) to format documentation in this repository instead of Prettier.
 Repositories that aren't ready to migrate can continue to use the `prettier` input of `docs-ci.yml` and the `prettier` action.
@@ -31,8 +31,8 @@ Don't enable both checks on the same files because their output can differ.
 
 To switch your local tool chain from Prettier:
 
-1. Run `pnpm install` in the repository root to install the pinned oxfmt dependency.
-1. Remove Prettier as your editor's default formatter for this repository, then follow the [oxfmt editor setup instructions](https://oxc.rs/docs/guide/usage/formatter/editors.html) to enable oxfmt.
+1. Run `pnpm install` in the repository root to install the pinned Oxfmt dependency.
+1. Remove Prettier as your editor's default formatter for this repository, then follow the [Oxfmt editor setup instructions](https://oxc.rs/docs/guide/usage/formatter/editors.html) to enable Oxfmt.
 1. Run `pnpm exec oxfmt docs/sources` to format documentation before committing.
 1. Run `pnpm exec oxfmt --check docs/sources` to check formatting without changing files.
 

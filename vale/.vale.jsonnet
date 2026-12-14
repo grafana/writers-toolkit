@@ -9,9 +9,10 @@
     sections: {
       '*': {
         BasedOnStyles: 'Grafana',
+        BlockIgnores: @'(?s)\{\{<[^{}]*?>\}\}, (?s)\{\{%[^{}]*?%\}\}',
 
         // https://github.com/errata-ai/vale/issues/288
-        TokenIgnores: @'(<http[^\n]+>+?), \*\*[^\n]+\*\*',
+        TokenIgnores: @'(<http[^\n]+>+?), \*\*[^\n]+\*\*, ({{<[^\n]+?>}}|{{%[^\n]+?%}})',
       },
     },
   },

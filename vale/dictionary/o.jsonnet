@@ -17,4 +17,5 @@ local word = import './word.jsonnet';
   word.new('overbill', 'DG', 'verb'),
   word.new('overprovision', 'DG', 'verb'),
   word.new('overutilization', 'S', 'noun'),
+  word.new('oxfmt', '', 'noun') { description: 'A code formatter from Oxc: https://oxc.rs/docs/guide/usage/formatter.html', product: true },
 ]

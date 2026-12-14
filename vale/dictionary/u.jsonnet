@@ -4,6 +4,7 @@ local word = import './word.jsonnet';
   word.new('UID', 'S', 'noun') { abbreviation: true, elaboration: 'unique identifier', established_abbreviation: true },
   word.new('unredacted', '', 'adjective'),
   word.new('untrusted', '', 'adjective'),
+  word.new('unversioned', '', 'adjective'),
   word.new('uprobe', 'S', 'noun'),
   word.new('unary', '', 'adjective'),
   word.new('underprovision', 'DG', 'verb'),

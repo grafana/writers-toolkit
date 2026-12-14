@@ -290,8 +290,8 @@ The website saves the selected language to browser storage and persists it acros
 ### Example
 
 {{< admonition type="note" >}}
-If your repository uses Oxfmt or Prettier to format these files, use the HTML comments `<!-- prettier-ignore-start -->` and `<!-- prettier-ignore-end -->` around the shortcode tags to ensure correct rendering.
-Oxfmt supports these Prettier-compatible ignore comments.
+If your repository uses oxfmt or Prettier to format these files, use the HTML comments `<!-- prettier-ignore-start -->` and `<!-- prettier-ignore-end -->` around the shortcode tags to ensure correct rendering.
+oxfmt supports these Prettier-compatible ignore comments.
 {{< /admonition >}}
 
 <!-- prettier-ignore-start -->

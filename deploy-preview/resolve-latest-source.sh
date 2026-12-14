@@ -39,7 +39,7 @@ function find_latest_version {
         highest_version="${dir}"
       fi
     fi
-  done < <(find "${base_path}" -maxdepth 1 -type d -name 'v*' -printf '%f\n' 2>/dev/null | sort)
+  done < <(find "${base_path}" -maxdepth 1 -type d -name 'v*' -exec basename {} \; 2>/dev/null | sort)
 
   echo "${highest_version}"
 }

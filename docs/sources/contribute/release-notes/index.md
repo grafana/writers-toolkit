@@ -6,8 +6,7 @@ aliases:
   - /docs/writers-toolkit/writing-guide/contribute-documentation/contribute-release-notes/
 date: "2022-08-02T14:45:05+01:00"
 divider: "<!--more-->"
-description:
-  Learn the different ways of contributing to the Grafana Labs What's new
+description: Learn the different ways of contributing to the Grafana Labs What's new
   document and Grafana release notes.
 keywords:
   - what's new

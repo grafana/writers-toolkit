@@ -290,7 +290,8 @@ The website saves the selected language to browser storage and persists it acros
 ### Example
 
 {{< admonition type="note" >}}
-If your repository uses `prettier` to format the files, use the HTML comments `<!-- prettier-ignore-start -->` and `<!-- prettier-ignore-end -->` around the shortcode tags to ensure correct rendering.
+If your repository uses Oxfmt or Prettier to format these files, use the HTML comments `<!-- prettier-ignore-start -->` and `<!-- prettier-ignore-end -->` around the shortcode tags to ensure correct rendering.
+Oxfmt supports these Prettier-compatible ignore comments.
 {{< /admonition >}}
 
 <!-- prettier-ignore-start -->
@@ -1007,25 +1008,25 @@ The `docs/alloy-config` shortcode renders an interactive, collapsible configurat
 
 ```markdown
 {{</* docs/alloy-config */>}}
-| Block | Description | Required |
+| Block                                                     | Description                                                                       | Required |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------- | -------- |
-| [`resolver`][resolver] | Configures discovering the endpoints to export to. | yes |
-| `resolver` > [`aws_cloud_map`][aws_cloud_map] | AWS CloudMap-sourced list of endpoints to export to. | no |
-| `resolver` > [`dns`][dns] | DNS-sourced list of endpoints to export to. | no |
-| `resolver` > [`kubernetes`][kubernetes] | Kubernetes-sourced list of endpoints to export to. | no |
-| `resolver` > [`static`][static] | Static list of endpoints to export to. | no |
-| [`protocol`][protocol] | Protocol settings. Only OTLP is supported at the moment. | no |
-| `protocol` > [`otlp`][otlp] | Configures an OTLP exporter. | no |
-| `protocol` > `otlp` > [`client`][client] | Configures the exporter gRPC client. | no |
-| `protocol` > `otlp` > `client` > [`keepalive`][keepalive] | Configures keepalive settings for the gRPC client. | no |
-| `protocol` > `otlp` > `client` > [`tls`][tls] | Configures TLS for the gRPC client. | no |
-| `protocol` > `otlp` > `client` > `tls` > [`tpm`][tpm] | Configures TPM settings for the TLS `key_file`. | no |
-| `protocol` > `otlp` > [`queue`][queue] | Configures batching of data before sending. | no |
-| `protocol` > `otlp` > [`retry`][retry] | Configures retry mechanism for failed requests. | no |
-| [`sending_queue`][queue] | Configures batching of data before sending to the `otlp > protocol` exporter. | no |
-| `sending_queue` > [`batch`][batch] | Configures batching requests based on a timeout and a minimum number of items. | no |
-| [`retry`][retry] | Configures retry mechanism for failed requests to the `otlp > protocol` exporter. | no |
-| [`debug_metrics`][debug_metrics] | Configures the metrics that this component generates to monitor its state. | no |
+| [`resolver`][resolver]                                    | Configures discovering the endpoints to export to.                                | yes      |
+| `resolver` > [`aws_cloud_map`][aws_cloud_map]             | AWS CloudMap-sourced list of endpoints to export to.                              | no       |
+| `resolver` > [`dns`][dns]                                 | DNS-sourced list of endpoints to export to.                                       | no       |
+| `resolver` > [`kubernetes`][kubernetes]                   | Kubernetes-sourced list of endpoints to export to.                                | no       |
+| `resolver` > [`static`][static]                           | Static list of endpoints to export to.                                            | no       |
+| [`protocol`][protocol]                                    | Protocol settings. Only OTLP is supported at the moment.                          | no       |
+| `protocol` > [`otlp`][otlp]                               | Configures an OTLP exporter.                                                      | no       |
+| `protocol` > `otlp` > [`client`][client]                  | Configures the exporter gRPC client.                                              | no       |
+| `protocol` > `otlp` > `client` > [`keepalive`][keepalive] | Configures keepalive settings for the gRPC client.                                | no       |
+| `protocol` > `otlp` > `client` > [`tls`][tls]             | Configures TLS for the gRPC client.                                               | no       |
+| `protocol` > `otlp` > `client` > `tls` > [`tpm`][tpm]     | Configures TPM settings for the TLS `key_file`.                                   | no       |
+| `protocol` > `otlp` > [`queue`][queue]                    | Configures batching of data before sending.                                       | no       |
+| `protocol` > `otlp` > [`retry`][retry]                    | Configures retry mechanism for failed requests.                                   | no       |
+| [`sending_queue`][queue]                                  | Configures batching of data before sending to the `otlp > protocol` exporter.     | no       |
+| `sending_queue` > [`batch`][batch]                        | Configures batching requests based on a timeout and a minimum number of items.    | no       |
+| [`retry`][retry]                                          | Configures retry mechanism for failed requests to the `otlp > protocol` exporter. | no       |
+| [`debug_metrics`][debug_metrics]                          | Configures the metrics that this component generates to monitor its state.        | no       |
 
 There are two types of [queue][] and [retry][] blocks:
 
@@ -1057,25 +1058,25 @@ There are two types of [queue][] and [retry][] blocks:
 Produces:
 
 {{< docs/alloy-config >}}
-| Block | Description | Required |
+| Block                                                     | Description                                                                       | Required |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------- | -------- |
-| [`resolver`][resolver] | Configures discovering the endpoints to export to. | yes |
-| `resolver` > [`aws_cloud_map`][aws_cloud_map] | AWS CloudMap-sourced list of endpoints to export to. | no |
-| `resolver` > [`dns`][dns] | DNS-sourced list of endpoints to export to. | no |
-| `resolver` > [`kubernetes`][kubernetes] | Kubernetes-sourced list of endpoints to export to. | no |
-| `resolver` > [`static`][static] | Static list of endpoints to export to. | no |
-| [`protocol`][protocol] | Protocol settings. Only OTLP is supported at the moment. | no |
-| `protocol` > [`otlp`][otlp] | Configures an OTLP exporter. | no |
-| `protocol` > `otlp` > [`client`][client] | Configures the exporter gRPC client. | no |
-| `protocol` > `otlp` > `client` > [`keepalive`][keepalive] | Configures keepalive settings for the gRPC client. | no |
-| `protocol` > `otlp` > `client` > [`tls`][tls] | Configures TLS for the gRPC client. | no |
-| `protocol` > `otlp` > `client` > `tls` > [`tpm`][tpm] | Configures TPM settings for the TLS `key_file`. | no |
-| `protocol` > `otlp` > [`queue`][queue] | Configures batching of data before sending. | no |
-| `protocol` > `otlp` > [`retry`][retry] | Configures retry mechanism for failed requests. | no |
-| [`sending_queue`][queue] | Configures batching of data before sending to the `otlp > protocol` exporter. | no |
-| `sending_queue` > [`batch`][batch] | Configures batching requests based on a timeout and a minimum number of items. | no |
-| [`retry`][retry] | Configures retry mechanism for failed requests to the `otlp > protocol` exporter. | no |
-| [`debug_metrics`][debug_metrics] | Configures the metrics that this component generates to monitor its state. | no |
+| [`resolver`][resolver]                                    | Configures discovering the endpoints to export to.                                | yes      |
+| `resolver` > [`aws_cloud_map`][aws_cloud_map]             | AWS CloudMap-sourced list of endpoints to export to.                              | no       |
+| `resolver` > [`dns`][dns]                                 | DNS-sourced list of endpoints to export to.                                       | no       |
+| `resolver` > [`kubernetes`][kubernetes]                   | Kubernetes-sourced list of endpoints to export to.                                | no       |
+| `resolver` > [`static`][static]                           | Static list of endpoints to export to.                                            | no       |
+| [`protocol`][protocol]                                    | Protocol settings. Only OTLP is supported at the moment.                          | no       |
+| `protocol` > [`otlp`][otlp]                               | Configures an OTLP exporter.                                                      | no       |
+| `protocol` > `otlp` > [`client`][client]                  | Configures the exporter gRPC client.                                              | no       |
+| `protocol` > `otlp` > `client` > [`keepalive`][keepalive] | Configures keepalive settings for the gRPC client.                                | no       |
+| `protocol` > `otlp` > `client` > [`tls`][tls]             | Configures TLS for the gRPC client.                                               | no       |
+| `protocol` > `otlp` > `client` > `tls` > [`tpm`][tpm]     | Configures TPM settings for the TLS `key_file`.                                   | no       |
+| `protocol` > `otlp` > [`queue`][queue]                    | Configures batching of data before sending.                                       | no       |
+| `protocol` > `otlp` > [`retry`][retry]                    | Configures retry mechanism for failed requests.                                   | no       |
+| [`sending_queue`][queue]                                  | Configures batching of data before sending to the `otlp > protocol` exporter.     | no       |
+| `sending_queue` > [`batch`][batch]                        | Configures batching requests based on a timeout and a minimum number of items.    | no       |
+| [`retry`][retry]                                          | Configures retry mechanism for failed requests to the `otlp > protocol` exporter. | no       |
+| [`debug_metrics`][debug_metrics]                          | Configures the metrics that this component generates to monitor its state.        | no       |
 
 There are two types of [queue][] and [retry][] blocks:
 
@@ -1741,6 +1742,8 @@ This example compares two Grafana Traces Drilldown views:
 
 Produces:
 
+<!-- prettier-ignore-start -->
+
 {{< image-comparison
   first-src="/media/docs/website/components/image-comparison/play.grafana.org-a-grafana-exploretraces-app-explore.png"
   first-alt="Grafana Traces Drilldown showing root spans over the last 30 minutes."
@@ -1751,6 +1754,8 @@ Produces:
   label="Compare Grafana Traces Drilldown views"
   caption="Drag the divider to compare the trace views."
 >}}
+
+<!-- prettier-ignore-end -->
 
 ## Image-map
 
@@ -1935,10 +1940,10 @@ The `qa` shortcode renders one collapsible question-and-answer entry.
 Use it inside a `qa-list` wrapper.
 The question and answer are rendered in the HTML even when collapsed.
 
-| Parameter | Description | Required |
-| --------- | ----------- | -------- |
-| `question` | The question text. You can also pass this as the first positional argument. | yes |
-| `open` | Set to `"true"` to render the entry expanded by default. | no |
+| Parameter  | Description                                                                 | Required |
+| ---------- | --------------------------------------------------------------------------- | -------- |
+| `question` | The question text. You can also pass this as the first positional argument. | yes      |
+| `open`     | Set to `"true"` to render the entry expanded by default.                    | no       |
 
 ### Example
 
@@ -1959,10 +1964,10 @@ Grafana is open source software for visualizing and correlating telemetry data.
 The `qa-list` shortcode groups multiple `qa` entries and adds an expand-all control.
 Use it for FAQ sections.
 
-| Parameter | Description | Required |
-| --------- | ----------- | -------- |
-| `expand` | Label for the button when entries are collapsed. Default: `Expand all`. | no |
-| `collapse` | Label for the button when entries are expanded. Default: `Collapse all`. | no |
+| Parameter  | Description                                                              | Required |
+| ---------- | ------------------------------------------------------------------------ | -------- |
+| `expand`   | Label for the button when entries are collapsed. Default: `Expand all`.  | no       |
+| `collapse` | Label for the button when entries are expanded. Default: `Collapse all`. | no       |
 
 ### Example
 

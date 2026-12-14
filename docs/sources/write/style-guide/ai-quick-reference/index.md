@@ -36,9 +36,13 @@ If you can't verify a claim, mark it `[UNVERIFIED]` rather than guessing.
 
 - Write in second person, active voice, and present tense.
 - Use contractions: "isn't", "don't", "you're."
+
 <!-- vale Grafana.Simple = NO -->
+
 - Be confident, not boastful. Avoid "easy", "simple", "just", and marketing clichés.
+
 <!-- vale Grafana.Simple = YES -->
+
 - Prefer positive framing over negative.
 - Follow "Every Page is Page One": each page stands on its own.
 - Define or plainly describe a term before you use it; don't assume the reader knows Grafana jargon.
@@ -46,9 +50,13 @@ If you can't verify a claim, mark it `[UNVERIFIED]` rather than guessing.
 ## Sentences and paragraphs
 
 - Prefer short sentences and paragraphs.
+
 <!-- vale Grafana.WordList = NO -->
+
 - Cut filler: "there is", "there are", "in order to", "it is important to."
+
 <!-- vale Grafana.WordList = YES -->
+
 - Don't use lists as a substitute for paragraphs.
 
 ## Capitalization and punctuation
@@ -83,10 +91,13 @@ If you can't verify a claim, mark it `[UNVERIFIED]` rather than guessing.
 <!-- vale Grafana.WordList = NO -->
 <!-- vale Grafana.SelfManaged = NO -->
 <!-- vale Grafana.Spelling = NO -->
+
 - Follow Grafana preferred terms. For example, use "data source" (not "datasource"), "self-managed" (not "self-hosted"), and "allowlist"/"blocklist" (not "whitelist"/"blacklist"). For the full list, refer to [Word list](https://grafana.com/docs/writers-toolkit/write/style-guide/word-list/).
+
 <!-- vale Grafana.Spelling = YES -->
 <!-- vale Grafana.SelfManaged = YES -->
 <!-- vale Grafana.WordList = YES -->
+
 - Use `<VARIABLE_NAME>` in code blocks and _`<VARIABLE_NAME>`_ in prose. For details, refer to [Placeholder variables](https://grafana.com/docs/writers-toolkit/write/style-guide/write-for-developers/#placeholder-variables).
 - Write for an international audience: avoid idioms and directional language such as "on the left."
 

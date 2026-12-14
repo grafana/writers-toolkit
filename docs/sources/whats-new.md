@@ -20,23 +20,22 @@ This page provides a summary of notable changes to Writers' Toolkit guidance.
 
 ## October 2026
 
-| New guidance or change | Page |
-| ---------------------- | ---- |
+| New guidance or change                  | Page                                                                         |
+| --------------------------------------- | ---------------------------------------------------------------------------- |
 | Added the `image-comparison` shortcode. | [Image comparison](/docs/writers-toolkit/write/shortcodes/#image-comparison) |
 
 ## September 2026
 
-| New guidance or change | Page |
-| ---------------------- | ---- |
+| New guidance or change                                        | Page                                                                              |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Added AI quick reference for LLM-powered documentation skills | [AI quick reference](/docs/writers-toolkit/write/style-guide/ai-quick-reference/) |
 
 ## April 2026
 
-| New guidance or change                | Page                                                                   |
-| ------------------------------------- | ---------------------------------------------------------------------- |
-| Added alias example for Grafana Cloud | [Alias](/docs/writers-toolkit/write/front-matter/#aliases)             |
-| Added documentation for `_build`      | [_build](/docs/writers-toolkit/write/front-matter/#_build)             |
-
+| New guidance or change                | Page                                                       |
+| ------------------------------------- | ---------------------------------------------------------- |
+| Added alias example for Grafana Cloud | [Alias](/docs/writers-toolkit/write/front-matter/#aliases) |
+| Added documentation for `_build`      | [_build](/docs/writers-toolkit/write/front-matter/#_build) |
 
 ## March 2026
 

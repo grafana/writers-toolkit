@@ -1,0 +1,62 @@
+name: Run `oxfmt` on a branch
+description: This action runs `oxfmt` on a branch.
+inputs:
+  branch:
+    description: Name of branch to checkout and write changes to.
+    required: true
+  path:
+    default: docs/sources
+    description: Path to run `oxfmt` on.
+    required: false
+  token:
+    default: ""
+    description: Used to open the PR.
+    required: false
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+        ref: ${{ inputs.branch }}
+        # Use github.token since that can usually always read the repository contents.
+        token: ${{ github.token }}
+    - id: app-token
+      if: inputs.token == ''
+      uses: grafana/shared-workflows/actions/create-github-app-token@5bbb526b1728ca57fbe1750c4c27ab6ab06171c2 # create-github-app-token/v1.0.0
+      with:
+        github_app: docs-platform-team
+    - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      with:
+        version: 12.25.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+    - id: oxfmt
+      env:
+        OXFMT_PATH: ${{ inputs.path }}
+      run: |
+        set -euf -o pipefail
+
+        if [[ -n "${RUNNER_DEBUG+x}" ]]; then
+          set -x
+        fi
+
+        pnpm dlx oxfmt@0.82.0 "${OXFMT_PATH}"
+
+        if git diff --quiet; then
+          echo "changed=false" >> "${GITHUB_OUTPUT}"
+        else
+          echo "changed=true" >> "${GITHUB_OUTPUT}"
+        fi
+      shell: bash
+    - name: Create signed commit
+      if: steps.oxfmt.outputs.changed == 'true'
+      uses: planetscale/ghcommit-action@a6b150b81dca5dd027baa898604418eec9e11465 # v0.2.22
+      env:
+        # Use App token if present because the github.token doesn't trigger other workflows like CI for pull requests.
+        GITHUB_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+      with:
+        commit_message: Run `oxfmt`
+        repo: ${{ github.repository }}
+        branch: ${{ inputs.branch }}

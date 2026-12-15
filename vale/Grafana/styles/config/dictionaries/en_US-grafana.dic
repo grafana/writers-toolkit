@@ -1,4 +1,4 @@
-442
+443
 ACL/S po:noun
 actionability/ po:noun
 ADOT/ po:noun
@@ -414,6 +414,7 @@ Vercel/ po:noun
 versus/ po:preposition
 viewport/S po:noun
 Vite/ po:noun
+vLLM/M po:noun
 VM/S po:noun
 VMware/ po:noun
 VPC/S po:noun

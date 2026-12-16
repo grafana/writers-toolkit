@@ -7,6 +7,7 @@ The Writers' Toolkit repository is a collection of different tools that can have
 The following directories contain GitHub Actions actions:
 
 - [`add-to-docs-project`](./add-to-docs-project/)
+- [`oxfmt`](./oxfmt/)
 - [`prettier`](./prettier/)
 - [`publish-technical-documentation`](./publish-technical-documentation/)
 - [`publish-technical-documentation-release`](./publish-technical-documentation-release/)

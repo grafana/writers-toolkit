@@ -1,7 +1,6 @@
 ---
 date: "2023-08-30T11:24:32+01:00"
-description:
-  Understand the CLA assistant and its use on GitHub pull requests in Grafana
+description: Understand the CLA assistant and its use on GitHub pull requests in Grafana
   repositories.
 menuTitle: CLA assistant
 review_date: "2024-05-23"
@@ -55,8 +54,9 @@ The URL redirects your browser back to https://github.com without any feedback s
 If the CLA assistant workflow isn't reported on multiple open pull requests in one repository or if the above didn't work, you can request that the CLA assistant run again for all pull requests:
 
 1. Navigate to https://cla-assistant.io/ and sign in with your GitHub account.
-1. Wait for all repositories to load. 
+1. Wait for all repositories to load.
 
    This can take a minute to finish.
+
 1. Next to the repository that is impacted, click on the **More...** three dots icon and on **Recheck PRs**.
 1. Wait for a few minutes for the workflow to run on all open pull requests of the repository.

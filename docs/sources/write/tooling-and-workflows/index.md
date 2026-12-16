@@ -22,6 +22,23 @@ weight: 200
 Grafana manages documentation as code and stores it in version control using Git.
 To learn more about how to use Git, refer to [Use Git](#use-git).
 
+## Format documentation with Oxfmt
+
+Use [`oxfmt`](https://oxc.rs/docs/guide/usage/formatter.html) to format documentation in this repository instead of Prettier.
+Repositories that aren't ready to migrate can continue to use the `prettier` input of `docs-ci.yml` and the `prettier` action.
+To adopt `oxfmt`, use the `oxfmt` input and the `oxfmt` action instead.
+Don't enable both checks on the same files because their output can differ.
+
+To switch your local tool chain from Prettier:
+
+1. Run `pnpm install` in the repository root to install the pinned Oxfmt dependency.
+1. Remove Prettier as your editor's default formatter for this repository, then follow the [Oxfmt editor setup instructions](https://oxc.rs/docs/guide/usage/formatter/editors.html) to enable Oxfmt.
+1. Run `pnpm exec oxfmt docs/sources` to format documentation before committing.
+1. Run `pnpm exec oxfmt --check docs/sources` to check formatting without changing files.
+
+For another repository, refer to their [migration guide](https://oxc.rs/docs/guide/usage/formatter/migrate-from-prettier.html) to migrate its Prettier configuration and scripts.
+Use that repository's formatter version and configuration when working there.
+
 ## Use Git
 
 Although processes for contributing changes differ for each repository, at Grafana there is a generally consistent workflow.
@@ -443,6 +460,7 @@ Don't claim authorship of community contributions, contributors must sign the CL
 To change the author of commits in your branch, use interactive `git rebase`.
 The following command assumes you've branched from `main`.
 If you've branched from another branch, replace `origin/main` with the name of that original branch.
+
 ```bash
 git rebase -i "$(git merge-base HEAD origin/main)"
 ```

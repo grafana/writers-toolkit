@@ -16,6 +16,7 @@
   },
   "homepage": "https://grafana.com/docs/writers-toolkit",
   "devDependencies": {
+    "oxfmt": "0.82.0",
     "prettier": "3.10.2"
   },
   "engines": {}

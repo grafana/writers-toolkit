@@ -1,4 +1,4 @@
-443
+445
 ACL/S po:noun
 actionability/ po:noun
 ADOT/ po:noun
@@ -254,6 +254,7 @@ OTLP/ po:noun
 overbill/DG po:verb
 overprovision/DG po:verb
 overutilization/S po:noun
+Oxfmt/ po:noun
 PagerDuty/ po:noun
 Palantir/ po:noun
 Parca/ po:noun
@@ -394,6 +395,7 @@ UI/S po:noun
 UID/S po:noun
 unredacted/ po:adjective
 untrusted/ po:adjective
+unversioned/ po:adjective
 uprobe/S po:noun
 unary/ po:adjective
 underprovision/DG po:verb

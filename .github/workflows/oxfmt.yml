@@ -1,0 +1,24 @@
+name: Run `oxfmt` on a branch
+
+permissions: {}
+
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        default: docs/sources
+        description: Path to run `oxfmt` on.
+        type: string
+
+jobs:
+  oxfmt:
+    permissions:
+      contents: read
+      id-token: write
+    if: github.repository == 'grafana/writers-toolkit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: grafana/writers-toolkit/oxfmt@main # zizmor: ignore[unpinned-uses] It's a protected branch in the same repository.
+        with:
+          branch: ${{ github.ref_name }}
+          path: ${{ inputs.path }}

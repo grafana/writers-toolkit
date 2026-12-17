@@ -10,5 +10,6 @@ local word = import './word.jsonnet';
   word.new('interconnectivity', '', 'noun') { description: 'The state when two panels in a dashboard are connected using data links' },
   word.new('instrumentation', 'S', 'noun'),
   word.new('intrinsic', 'S', 'noun'),
+  word.new('IPFIX', '', 'noun') { abbreviation: true, elaboration: 'Internet Protocol Flow Information Export', description: 'Vendor neutral protocol for IP flow information' },
   word.new('Istio', '', 'noun'),
 ]

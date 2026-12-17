@@ -2,7 +2,7 @@
 date: "2024-06-25"
 description: A description of every Grafana Labs prose linting rule.
 menuTitle: Rules
-review_date: "2026-11-27"
+review_date: "2026-12-17"
 title: Vale rules
 ---
 
@@ -928,6 +928,7 @@ _`<CURRENT TEXT>`_ was matched by one or more of the following regular expressio
 - `Velero's`
 - `Vercel's`
 - `Vite's`
+- `vLLM's`
 - `VMware's`
 - `Webex's`
 - `WildFly's`

@@ -1,4 +1,4 @@
-443
+446
 ACL/S po:noun
 actionability/ po:noun
 ADOT/ po:noun
@@ -168,6 +168,7 @@ inode/S po:noun
 interconnectivity/ po:noun
 instrumentation/S po:noun
 intrinsic/S po:noun
+IPFIX/ po:noun
 Istio/ po:noun
 Jaeger/ po:adjective
 Jaeger/ po:noun
@@ -234,6 +235,7 @@ namespace/S po:noun
 navigation/S po:noun
 NAT/ po:noun
 nginx/ po:noun
+NetFlow/ po:noun
 Netlify/ po:noun
 Netlink/ po:noun
 npm/ po:noun
@@ -326,6 +328,7 @@ Sensu/ po:noun
 Sensu Go/ po:noun
 SEO/ po:noun
 serverless/ po:adjective
+sFlow/ po:noun
 SHA-1/ po:noun
 shard/DG po:verb
 shortcode/S po:noun

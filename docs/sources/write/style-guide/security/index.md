@@ -22,3 +22,18 @@ Examples of obviously invalid tokens would be:
 
 - Grafana Labs tokens: `glsa_iNValIdinValiDinvalidinvalidinva_5b582697`.
 - GitHub tokens: `github_pat_XXXXXXXXXXXXXXXX`.
+
+## Email addresses
+
+Avoid using real email addresses in documentation, including your own.
+Security scanners treat email addresses in documentation as potential leaks of personal data, and flag them for review.
+
+When an email address is an example or a test value, use one of the following patterns so that scanners recognize it as intentional:
+
+- `example@.*`
+- `.*@example.com`
+- `.*@example.org`
+- `.*@example.net`
+- `.*@[^.]*invalid`
+
+For example, use `user@example.com` or `alerts@example.org`.

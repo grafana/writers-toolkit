@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
 
       - id: push-to-gar-mirror
-        uses: grafana/shared-workflows/actions/docker-build-push-image@c66d74df41cf4ed28a90da1d91c263f9d1609a21 # docker-build-push-image/v0.3.4
+        uses: grafana/shared-workflows/actions/docker-build-push-image@f323182a45c84abc216b7dd8f304bfa2d2a90c96 # docker-build-push-image/v1.1.0
         with:
           context: vale
           platforms: linux/amd64,linux/arm64

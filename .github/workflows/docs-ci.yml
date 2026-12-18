@@ -110,7 +110,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Build website
-        uses: grafana/writers-toolkit/build-website@7e0981fdbf5a4446e309ecb655596a71113d60ae # build-website/v1
+        uses: grafana/writers-toolkit/build-website@a0ad2d037aa0402bf22644889bc9cc1aea5a5cf9 # build-website/v1.1.3
         with:
           image: ${{ inputs.build-website-image }}
           source_directory: ${{ inputs.build-website-source-directory }}
@@ -136,7 +136,7 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
           sparse-checkout: ${{ inputs.sparse-checkout }}
-      - uses: grafana/writers-toolkit/vale-action@67d43d461804a3413c2e11fd7899ff01e05b2563 # vale-action/v2
+      - uses: grafana/writers-toolkit/vale-action@c9c4ceded3f6b6c68910a19d0f20a22735618d30 # vale-action/v3.0.0
         with:
           directory: ${{ inputs.vale-directory }}
           filter: ${{ inputs.vale-filter }}
@@ -158,6 +158,6 @@ jobs:
           sparse-checkout: ${{ inputs.sparse-checkout }}
 
       - name: Report readability
-        uses: grafana/writers-toolkit/readability@db70a56778bfaa00bbf2a6c37bbab2b79fb5c598 # readability/v1
+        uses: grafana/writers-toolkit/readability@a0ad2d037aa0402bf22644889bc9cc1aea5a5cf9 # readability/v1.0.1
         with:
           directory: ${{ inputs.readability-directory }}

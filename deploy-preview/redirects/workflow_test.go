@@ -75,6 +75,53 @@ func TestSchemaChecksRunWithoutBuildOrDeployDependencies(t *testing.T) {
 	}
 }
 
+func TestWhatsNewDownloadAuthenticatesBeforeSync(t *testing.T) {
+	data, err := os.ReadFile("../../.github/workflows/deploy-preview.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var workflow struct {
+		Jobs struct {
+			Build struct {
+				Permissions map[string]string `yaml:"permissions"`
+				Steps       []struct {
+					Name string            `yaml:"name"`
+					Uses string            `yaml:"uses"`
+					With map[string]string `yaml:"with"`
+					Run  string            `yaml:"run"`
+				} `yaml:"steps"`
+			} `yaml:"build-website"`
+		}
+	}
+	if err := yaml.Unmarshal(data, &workflow); err != nil {
+		t.Fatal(err)
+	}
+	if workflow.Jobs.Build.Permissions["id-token"] != "write" {
+		t.Fatal("build job must request an OIDC token")
+	}
+	login, setup, sync := -1, -1, -1
+	for i, step := range workflow.Jobs.Build.Steps {
+		switch step.Name {
+		case "Authenticate to GCS for what's-new previews":
+			login = i
+			if !strings.Contains(step.Uses, "grafana/shared-workflows/actions/login-to-gcs@") ||
+				step.With["service_account"] != "github-docs-deploy-previews@grafanalabs-workload-identity.iam.gserviceaccount.com" {
+				t.Error("GCS login must use the deploy preview service account")
+			}
+		case "Set up gcloud for what's-new previews":
+			setup = i
+		case "Download what's-new markdown from GCS":
+			sync = i
+			if !strings.Contains(step.Run, "gcloud storage rsync --recursive --delete-unmatched-destination-objects") {
+				t.Error("what's-new download must sync with authenticated gcloud")
+			}
+		}
+	}
+	if login < 0 || setup <= login || sync <= setup {
+		t.Errorf("expected GCS login, gcloud setup, then download; got step indices %d, %d, %d", login, setup, sync)
+	}
+}
+
 func TestDeployPreviewWorkflowUsesOneImmutableGARImageForDeployAndCheck(t *testing.T) {
 	content, err := os.ReadFile("../../.github/workflows/deploy-preview.yml")
 	if err != nil {

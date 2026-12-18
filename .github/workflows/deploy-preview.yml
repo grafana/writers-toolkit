@@ -311,11 +311,21 @@ jobs:
           sparse-checkout: |
             deploy-preview
 
+      - name: Authenticate to GCS for what's-new previews
+        uses: grafana/shared-workflows/actions/login-to-gcs@1f02013f3a8a0c29e3cb7dc6793158defe914569 # login-to-gcs/v0.3.1
+        with:
+          bucket: grafana-website-assets-public
+          environment: prod
+          service_account: github-docs-deploy-previews@grafanalabs-workload-identity.iam.gserviceaccount.com
+
+      - name: Set up gcloud for what's-new previews
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
       - name: Download what's-new markdown from GCS
         shell: bash
         run: |
           mkdir -p "${RUNNER_TEMP}/whats-new"
-          gsutil -m rsync -r -d \
+          gcloud storage rsync --recursive --delete-unmatched-destination-objects \
             gs://grafana-website-assets-public/deploy-preview/whats-new/ \
             "${RUNNER_TEMP}/whats-new/"
           echo "WHATS_NEW_DIR=${RUNNER_TEMP}/whats-new" >> "${GITHUB_ENV}"
